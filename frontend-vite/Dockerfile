@@ -11,7 +11,7 @@ COPY . .
 RUN npm run build
 
 # Etapa 2: Servir os arquivos com Nginx
-FROM nginx AS production-stage
+FROM nginx:1.31.2-alpine3.23-slim AS production-stage
 
 # Copia os arquivos gerados na build para o Nginx
 COPY --from=build-stage /app/dist /usr/share/nginx/html
